@@ -6,30 +6,46 @@
       "affiliation": "국립공주대학교",
       "research": "수소에너지, 전기화학 기반 에너지시스템",
       "email": "sh.eden.you@kongju.ac.kr",
-      "image": "/assets/images/you.jpg"
+      "image": "/assets/images/you.jpg",
+      "phone": "+82-41-521-9285",
+      "office": "4공학관 812호",
+      "education": [
+        "포항공과대학교(POSTECH) 신소재공학과 공학박사, 2024",
+        "부산대학교 기계공학과 에너지시스템전공 공학석사, 2020",
+        "부산대학교 기계공학과 공학학사, 2018"
+      ],
+      "experience": [
+        "POSTECH 신소재공학과 박사후연구원",
+        "포항가속기연구소 8C Beamline 파견연구원"
+      ]
     },
     {
       "category": "graduate",
       "name": "Yeon-Hee So",
       "affiliation": "Mechanical and Automotive Engineering, Kongju National University",
-      "image": "/assets/images/so.jpg"
+      "image": "/assets/images/so.jpg",
+      "period": "2023.03 ~ 2027.02."
     },
     {
       "category": "graduate",
       "name": "Yu-ri Kim",
-      "image": "/assets/images/kim.png"
+      "image": "/assets/images/kim.png",
+      "affiliation": "Mechanical and Automotive Engineering, Kongju National University",
+      "period": "2023.03 ~ 2027.02."
     },
     {
       "category": "undergraduate",
       "name": "Jae-Jeong Lee",
       "affiliation": "Mechanical and Automotive Engineering, Kongju National University",
-      "image": "/assets/images/lee.png"
+      "image": "/assets/images/lee.png",
+      "period": "2022.03 ~"
     },
     {
       "category": "undergraduate",
       "name": "Yong-Hoon Noh",
       "affiliation": "Mechanical and Automotive Engineering, Kongju National University",
-      "image": "/assets/images/noh.png"
+      "image": "/assets/images/noh.png",
+      "period": "2023.03 ~"
     }
   ]
 }

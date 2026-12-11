@@ -92,7 +92,7 @@ if (filter) {
   const papers = [...document.querySelectorAll('[data-paper]')];
   const result = document.querySelector('[data-results]');
   const empty = document.querySelector('[data-no-results]');
-  const year = filter.elements.year;
+  const years = [...filter.querySelectorAll('input[name="year"]')];
   const query = filter.elements.query;
   const normalize = (value) => value.normalize('NFKC').toLocaleLowerCase().trim();
   const searchable = papers.map((paper) => ({
@@ -102,9 +102,10 @@ if (filter) {
 
   function update() {
     const terms = normalize(query.value).split(/\s+/).filter(Boolean);
+    const year = years.find((option) => option.checked)?.value ?? '';
     let visible = 0;
     for (const { paper, text } of searchable) {
-      const match = (!year.value || paper.dataset.year === year.value) &&
+      const match = (!year || paper.dataset.year === year) &&
         terms.every((term) => text.includes(term));
       paper.hidden = !match;
       visible += Number(match);
