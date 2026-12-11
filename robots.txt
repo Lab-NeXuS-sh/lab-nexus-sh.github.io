@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lab-nexus-sh.github.io/sitemap.xml

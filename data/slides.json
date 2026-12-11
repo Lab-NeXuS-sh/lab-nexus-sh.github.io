@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "kind": "intro",
+      "label": "Scientific Introduction",
+      "eyebrow": "KONGJU NATIONAL UNIVERSITY",
+      "title": "Connecting Energy.",
+      "subtitle": "Powering the ",
+      "accent": "Future.",
+      "body": "전기화학 소재와 계면에서 차세대 에너지 시스템까지.\n국립공주대학교 NEXUS LAB.",
+      "buttonLabel": "연구 분야 살펴보기",
+      "buttonUrl": "/research/",
+      "image": "/assets/images/hero.jpg",
+      "alt": "수소와 산소가 반응하는 전기화학 에너지 장치의 분해도"
+    },
+    {
+      "kind": "funding",
+      "label": "Research Funding",
+      "eyebrow": "RESEARCH FUNDING",
+      "title": "연구과제 수주 실적"
+    },
+    {
+      "kind": "partners",
+      "label": "International Collaboration",
+      "eyebrow": "INTERNATIONAL COLLABORATION",
+      "title": "국제 공동연구 기관"
+    },
+    {
+      "kind": "publications",
+      "label": "Featured Publications",
+      "eyebrow": "FEATURED PUBLICATIONS",
+      "title": "주요 연구 성과",
+      "buttonLabel": "논문 목록 보기",
+      "buttonUrl": "/publications/"
+    }
+  ]
+}

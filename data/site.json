@@ -1,0 +1,21 @@
+{
+  "name": "NEXUS LAB.",
+  "fullName": "Next-generation Energy eXchange & Utilization Systems",
+  "university": "국립공주대학교",
+  "siteUrl": "https://lab-nexus-sh.github.io",
+  "labLogo": null,
+  "contact": {
+    "name": "Sang-Hoon You",
+    "room": "국립공주대학교 천안캠퍼스 4공 108호",
+    "address": "충청남도 천안시 서북구 천안대로 1223-24",
+    "email": "sh.eden.you@kongju.ac.kr",
+    "phone": "+82-41-521-9285",
+    "mapQuery": "국립공주대학교 천안캠퍼스"
+  },
+  "about": {
+    "title": "차세대 에너지 시스템 연구실",
+    "body": "국립공주대학교 NEXUS LAB.은 전기화학 기반 에너지 변환과 활용을 연구합니다. 수소, 연료전지, 수전해, 배터리 연구를 통해 소재와 계면의 기초 특성이 에너지 장치와 시스템의 성능에 미치는 영향을 살핍니다.",
+    "image": "/assets/images/hero.jpg",
+    "alt": "전기화학 에너지 장치 일러스트"
+  }
+}

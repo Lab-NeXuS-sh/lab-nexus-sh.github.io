@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "category": "professor",
+      "name": "Sang-Hoon You",
+      "affiliation": "국립공주대학교",
+      "research": "수소에너지, 전기화학 기반 에너지시스템",
+      "email": "sh.eden.you@kongju.ac.kr",
+      "image": "/assets/images/you.jpg"
+    },
+    {
+      "category": "graduate",
+      "name": "Yeon-Hee So",
+      "affiliation": "Mechanical and Automotive Engineering, Kongju National University",
+      "image": "/assets/images/so.jpg"
+    },
+    {
+      "category": "graduate",
+      "name": "Yu-ri Kim",
+      "image": "/assets/images/kim.png"
+    },
+    {
+      "category": "undergraduate",
+      "name": "Jae-Jeong Lee",
+      "affiliation": "Mechanical and Automotive Engineering, Kongju National University",
+      "image": "/assets/images/lee.png"
+    },
+    {
+      "category": "undergraduate",
+      "name": "Yong-Hoon Noh",
+      "affiliation": "Mechanical and Automotive Engineering, Kongju National University",
+      "image": "/assets/images/noh.png"
+    }
+  ]
+}

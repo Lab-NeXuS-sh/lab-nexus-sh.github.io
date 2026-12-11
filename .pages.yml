@@ -1,0 +1,539 @@
+# Pages CMS 관리자 화면 및 미디어 설정
+media:
+  - name: "images"
+    label: "홈페이지 이미지"
+    input: "assets/images"
+    output: "/assets/images"
+    categories:
+      - "image"
+    rename: "safe"
+settings:
+  content:
+    merge: true
+content:
+  - name: "site"
+    label: "연구실 소개 및 연락처"
+    type: "file"
+    path: "data/site.json"
+    format: "json"
+    fields:
+      - name: "name"
+        label: "연구실 이름"
+        type: "string"
+        required: true
+      - name: "fullName"
+        label: "연구실 영문명"
+        type: "string"
+        required: true
+      - name: "labLogo"
+        label: "연구실 로고"
+        type: "image"
+      - name: "about"
+        label: "연구실 소개"
+        type: "object"
+        required: true
+        fields:
+          - name: "title"
+            label: "소개 제목"
+            type: "string"
+            required: true
+          - name: "body"
+            label: "소개 본문"
+            type: "text"
+            required: true
+          - name: "image"
+            label: "소개 이미지"
+            type: "image"
+          - name: "alt"
+            label: "이미지 대체 텍스트"
+            type: "string"
+      - name: "contact"
+        label: "연락처 및 위치"
+        type: "object"
+        required: true
+        fields:
+          - name: "name"
+            label: "담당 교수"
+            type: "string"
+            required: true
+          - name: "room"
+            label: "연구실 건물 및 호실"
+            type: "string"
+            required: true
+          - name: "address"
+            label: "주소"
+            type: "string"
+            required: true
+          - name: "email"
+            label: "공개 이메일"
+            type: "string"
+            required: true
+            pattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+          - name: "phone"
+            label: "전화번호"
+            type: "string"
+            required: true
+            pattern: "^\\+?[0-9][0-9 ()-]+$"
+          - name: "mapQuery"
+            label: "지도 검색어"
+            type: "string"
+            required: true
+  - name: "slides"
+    label: "메인 슬라이드"
+    type: "file"
+    path: "data/slides.json"
+    format: "json"
+    fields:
+      - name: "items"
+        label: "항목"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{label}"
+        fields:
+          - name: "kind"
+            label: "슬라이드 유형"
+            type: "select"
+            required: true
+            options:
+              values:
+                - value: "intro"
+                  label: "연구실 소개"
+                - value: "funding"
+                  label: "연구과제 수주 실적"
+                - value: "partners"
+                  label: "국제 공동연구 기관"
+                - value: "publications"
+                  label: "주요 논문"
+                - value: "custom"
+                  label: "직접 입력"
+          - name: "label"
+            label: "페이지 표시 이름"
+            type: "string"
+            required: true
+          - name: "eyebrow"
+            label: "제목 위 문구"
+            type: "string"
+          - name: "title"
+            label: "제목"
+            type: "string"
+            required: true
+          - name: "subtitle"
+            label: "두 번째 제목 줄"
+            type: "string"
+            description: "연구실 소개와 직접 입력 유형에 표시합니다."
+          - name: "accent"
+            label: "두 번째 줄 강조 문구"
+            type: "string"
+            description: "연구실 소개와 직접 입력 유형에 표시합니다."
+          - name: "body"
+            label: "본문"
+            type: "text"
+            description: "연구실 소개와 직접 입력 유형에 표시합니다."
+          - name: "buttonLabel"
+            label: "버튼 문구"
+            type: "string"
+            description: "연구과제 및 공동연구 기관 유형에서는 사용하지 않습니다."
+          - name: "buttonUrl"
+            label: "버튼 링크"
+            type: "string"
+            pattern: "^(?:/(?!/)[^ ]*|https://[^ ]+)$"
+            description: "예시 /research/ 또는 HTTPS 주소. 버튼 문구와 함께 입력하세요."
+          - name: "image"
+            label: "이미지"
+            type: "image"
+            description: "연구실 소개와 직접 입력 유형에 표시합니다. 주요 논문은 논문 설정에서 표지를 가져옵니다."
+          - name: "alt"
+            label: "이미지 대체 텍스트"
+            type: "string"
+  - name: "research"
+    label: "연구 분야"
+    type: "file"
+    path: "data/research.json"
+    format: "json"
+    fields:
+      - name: "items"
+        label: "연구 분야 카드"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: "id"
+            label: "연구 분야 주소 ID"
+            type: "string"
+            required: true
+            pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            description: "영문 소문자, 숫자, 하이픈만 사용하세요. 수정하면 공개 주소가 바뀝니다."
+          - name: "name"
+            label: "연구 분야명"
+            type: "string"
+            required: true
+          - name: "description"
+            label: "설명"
+            type: "text"
+            required: true
+          - name: "image"
+            label: "연구 이미지"
+            type: "image"
+          - name: "alt"
+            label: "이미지 대체 텍스트"
+            type: "string"
+      - name: "focus"
+        label: "세부 연구 주제"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: "title"
+            label: "주제명"
+            type: "string"
+            required: true
+          - name: "detail"
+            label: "설명"
+            type: "text"
+            required: true
+  - name: "members"
+    label: "연구실 구성원"
+    type: "file"
+    path: "data/members.json"
+    format: "json"
+    fields:
+      - name: "items"
+        label: "항목"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: "category"
+            label: "구분"
+            type: "select"
+            required: true
+            options:
+              values:
+                - value: "professor"
+                  label: "교수"
+                - value: "graduate"
+                  label: "대학원생"
+                - value: "undergraduate"
+                  label: "학부연구생"
+          - name: "name"
+            label: "이름"
+            type: "string"
+            required: true
+          - name: "affiliation"
+            label: "소속"
+            type: "string"
+          - name: "research"
+            label: "연구 분야"
+            type: "text"
+          - name: "email"
+            label: "공개 이메일"
+            type: "string"
+            pattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+          - name: "image"
+            label: "사진"
+            type: "image"
+  - name: "alumni"
+    label: "졸업생"
+    type: "file"
+    path: "data/alumni.json"
+    format: "json"
+    fields:
+      - name: "items"
+        label: "항목"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: "name"
+            label: "이름"
+            type: "string"
+            required: true
+          - name: "affiliation"
+            label: "소속"
+            type: "string"
+          - name: "research"
+            label: "연구 분야"
+            type: "text"
+          - name: "email"
+            label: "공개 이메일"
+            type: "string"
+            pattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+          - name: "image"
+            label: "사진"
+            type: "image"
+  - name: "publications"
+    label: "논문 및 연구 실적"
+    type: "file"
+    path: "data/publications.json"
+    format: "json"
+    fields:
+      - name: "items"
+        label: "항목"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: "title"
+            label: "논문 제목"
+            type: "string"
+            required: true
+          - name: "authors"
+            label: "저자"
+            type: "string"
+            required: true
+            list:
+              min: 1
+          - name: "journal"
+            label: "학술지"
+            type: "string"
+            required: true
+          - name: "year"
+            label: "출판 연도"
+            type: "number"
+            required: true
+            options:
+              min: 1900
+              max: 9999
+          - name: "date"
+            label: "출판일"
+            type: "date"
+            default: ""
+            options:
+              format: "yyyy-MM-dd"
+          - name: "doi"
+            label: "DOI"
+            type: "string"
+            pattern: "^10\\.[0-9]{4,}/\\S+$"
+            description: "원문 주소를 비워 두면 DOI로 연결합니다."
+          - name: "url"
+            label: "논문 원문 주소"
+            type: "string"
+            pattern: "^https://[^ ]+$"
+          - name: "featured"
+            label: "주요 논문에 표시"
+            type: "boolean"
+          - name: "cover"
+            label: "학술지 표지"
+            type: "image"
+          - name: "coverUrl"
+            label: "학술지 표지 링크"
+            type: "string"
+            pattern: "^https://[^ ]+$"
+          - name: "preview"
+            label: "논문 첫 페이지 이미지"
+            type: "image"
+  - name: "notice"
+    label: "공지사항"
+    type: "file"
+    path: "data/notice.json"
+    format: "json"
+    fields:
+      - name: "items"
+        label: "항목"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: "slug"
+            label: "게시글 주소 ID"
+            type: "string"
+            required: true
+            pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            description: "영문 소문자, 숫자, 하이픈만 사용하세요. 수정하면 공개 주소가 바뀝니다."
+          - name: "title"
+            label: "제목"
+            type: "string"
+            required: true
+          - name: "date"
+            label: "작성일"
+            type: "date"
+            default: ""
+            options:
+              format: "yyyy-MM-dd"
+          - name: "summary"
+            label: "요약"
+            type: "text"
+            required: true
+          - name: "body"
+            label: "본문 문단"
+            type: "text"
+            list: true
+          - name: "cover"
+            label: "대표 이미지"
+            type: "object"
+            fields:
+              - name: "image"
+                label: "이미지"
+                type: "image"
+                required: true
+              - name: "alt"
+                label: "이미지 대체 텍스트"
+                type: "string"
+                required: true
+          - name: "images"
+            label: "본문 사진"
+            type: "object"
+            list: true
+            fields:
+              - name: "image"
+                label: "이미지"
+                type: "image"
+                required: true
+              - name: "alt"
+                label: "이미지 대체 텍스트"
+                type: "string"
+                required: true
+              - name: "caption"
+                label: "사진 설명"
+                type: "string"
+  - name: "gallery"
+    label: "사진 갤러리"
+    type: "file"
+    path: "data/gallery.json"
+    format: "json"
+    fields:
+      - name: "items"
+        label: "항목"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: "slug"
+            label: "게시글 주소 ID"
+            type: "string"
+            required: true
+            pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            description: "영문 소문자, 숫자, 하이픈만 사용하세요. 수정하면 공개 주소가 바뀝니다."
+          - name: "title"
+            label: "제목"
+            type: "string"
+            required: true
+          - name: "date"
+            label: "작성일"
+            type: "date"
+            default: ""
+            options:
+              format: "yyyy-MM-dd"
+          - name: "summary"
+            label: "요약"
+            type: "text"
+            required: true
+          - name: "body"
+            label: "본문 문단"
+            type: "text"
+            list: true
+          - name: "cover"
+            label: "대표 이미지"
+            type: "object"
+            fields:
+              - name: "image"
+                label: "이미지"
+                type: "image"
+                required: true
+              - name: "alt"
+                label: "이미지 대체 텍스트"
+                type: "string"
+                required: true
+          - name: "images"
+            label: "본문 사진"
+            type: "object"
+            list: true
+            fields:
+              - name: "image"
+                label: "이미지"
+                type: "image"
+                required: true
+              - name: "alt"
+                label: "이미지 대체 텍스트"
+                type: "string"
+                required: true
+              - name: "caption"
+                label: "사진 설명"
+                type: "string"
+  - name: "facilities"
+    label: "연구 장비"
+    type: "file"
+    path: "data/facilities.json"
+    format: "json"
+    fields:
+      - name: "items"
+        label: "항목"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: "name"
+            label: "장비명"
+            type: "string"
+            required: true
+          - name: "description"
+            label: "설명"
+            type: "text"
+            required: true
+          - name: "image"
+            label: "장비 사진"
+            type: "image"
+          - name: "alt"
+            label: "이미지 대체 텍스트"
+            type: "string"
+  - name: "funding"
+    label: "연구과제 수주 실적"
+    type: "file"
+    path: "data/funding.json"
+    format: "json"
+    fields:
+      - name: "items"
+        label: "항목"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{label}"
+        fields:
+          - name: "amount"
+            label: "연구비 규모"
+            type: "string"
+            required: true
+          - name: "label"
+            label: "과제명 또는 설명"
+            type: "string"
+            required: true
+  - name: "partners"
+    label: "국제 공동연구 기관"
+    type: "file"
+    path: "data/partners.json"
+    format: "json"
+    fields:
+      - name: "items"
+        label: "항목"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: "name"
+            label: "기관명"
+            type: "string"
+            required: true
+          - name: "logo"
+            label: "기관 로고"
+            type: "image"

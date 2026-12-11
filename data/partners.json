@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "name": "Imperial College London",
+      "logo": "/assets/images/logo-imperial.png"
+    },
+    {
+      "name": "Stanford University",
+      "logo": "/assets/images/logo-stanford.png"
+    },
+    {
+      "name": "Northwestern University",
+      "logo": "/assets/images/logo-northwestern.png"
+    },
+    {
+      "name": "Argonne National Laboratory",
+      "logo": "/assets/images/logo-argonne.png"
+    }
+  ]
+}

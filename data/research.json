@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "id": "hydrogen",
+      "name": "Hydrogen Energy",
+      "description": "수소에너지 연구 · 연료전지 및 수전해",
+      "image": "/assets/images/hydrogen.jpg",
+      "alt": "수소에너지 연구를 나타낸 일러스트"
+    },
+    {
+      "id": "materials",
+      "name": "Advanced Energy Materials",
+      "description": "반도체 접합 및 전기 촉매소재 개발",
+      "image": "/assets/images/materials.jpg",
+      "alt": "에너지 소재 연구 이미지"
+    },
+    {
+      "id": "electrochemistry",
+      "name": "Electrochemistry & Electrodes",
+      "description": "전기화학 전극 제작 및 성능·내구성 평가",
+      "image": "/assets/images/electrochemistry.jpg",
+      "alt": "전기화학 전극 연구를 나타낸 일러스트"
+    },
+    {
+      "id": "systems",
+      "name": "Energy System Design",
+      "description": "열·유동 시스템 설계 및 해석",
+      "image": "/assets/images/systems.jpg",
+      "alt": "열·유동 시스템 설계를 나타낸 일러스트"
+    }
+  ],
+  "focus": [
+    {
+      "title": "PEM fuel cell durability",
+      "detail": "장기 운전 중 연료전지의 성능 저하를 일으키는 메커니즘을 연구합니다."
+    },
+    {
+      "title": "Water electrolysis durability",
+      "detail": "수전해 운전 조건에서 소재와 전극의 안정성을 평가합니다."
+    },
+    {
+      "title": "Start-up / shut-down degradation",
+      "detail": "기동·정지 과정이 전기화학 시스템에 미치는 영향을 분석합니다."
+    },
+    {
+      "title": "Electrocatalysts",
+      "detail": "전기 촉매의 활성, 안정성과 열화 메커니즘을 연구합니다."
+    },
+    {
+      "title": "Protective coatings",
+      "detail": "전기화학 환경에서 소재 표면을 보호하는 코팅을 연구합니다."
+    },
+    {
+      "title": "Electrochemical interfaces",
+      "detail": "계면에서 일어나는 반응과 시스템 성능 및 내구성의 관계를 분석합니다."
+    }
+  ]
+}
