@@ -1,0 +1,54 @@
+name: 연구실 홈페이지 빌드 및 배포
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: 정적 페이지 생성
+        run: node scripts/build.mjs
+      - name: 공개 파일 준비
+        run: |
+          mkdir -p "$RUNNER_TEMP/nexus-site/posts"
+          cp index.html 404.html robots.txt sitemap.xml "$RUNNER_TEMP/nexus-site/"
+          cp -R assets about contact facilities members news publications research "$RUNNER_TEMP/nexus-site/"
+          if [ -d posts ]; then
+            cp -R posts/. "$RUNNER_TEMP/nexus-site/posts/"
+          fi
+      - name: GitHub Pages 설정 확인
+        uses: actions/configure-pages@v5
+      - name: 정적 파일 전달
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/nexus-site
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: GitHub Pages 배포
+        id: deployment
+        uses: actions/deploy-pages@v4

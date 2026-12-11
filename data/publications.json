@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "title": "Enhanced Durability of Automotive Fuel Cells via Selectivity Implementation by Hydrogen Spillover on the Electrocatalyst Surface",
+      "authors": [
+        "Sang-Hoon You",
+        "Sang-Mun Jung",
+        "Kyu-Su Kim",
+        "Jinhyeon Lee",
+        "Jinkyu Park",
+        "Ho Yeon Jang",
+        "Sangyong Shin",
+        "Hyunjoo Lee",
+        "Seoin Back",
+        "Jinwoo Lee",
+        "Yong-Tae Kim"
+      ],
+      "journal": "ACS Energy Letters",
+      "year": 2023,
+      "date": "2023-04-14",
+      "doi": "10.1021/acsenergylett.2c02656",
+      "url": "https://doi.org/10.1021/acsenergylett.2c02656",
+      "featured": true,
+      "cover": null,
+      "preview": "/assets/images/acs.png",
+      "coverUrl": "https://pubs.acs.org/toc/aelccp/8/5"
+    }
+  ]
+}
