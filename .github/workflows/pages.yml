@@ -24,9 +24,9 @@ jobs:
           node-version: '24'
       - name: 아이콘 변환 도구 준비
         run: |
-          if ! command -v convert >/dev/null; then
+          if ! command -v convert >/dev/null || ! command -v rsvg-convert >/dev/null; then
             sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends imagemagick
+            sudo apt-get install -y --no-install-recommends imagemagick librsvg2-bin
           fi
       - name: 정적 페이지 생성
         run: node scripts/build.mjs
