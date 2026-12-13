@@ -27,6 +27,7 @@ content:
         required: true
       - name: "labLogo"
         label: "연구실 로고"
+        description: "헤더, 푸터와 브라우저 아이콘에 함께 적용됩니다. 정사각형 이미지를 권장합니다."
         type: "image"
       - name: "about"
         label: "연구실 소개"

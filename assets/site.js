@@ -121,3 +121,38 @@ if (filter) {
   filter.addEventListener('reset', () => window.requestAnimationFrame(update));
   update();
 }
+
+const newsFilter = document.querySelector('[data-news-filter]');
+if (newsFilter) {
+  const rows = document.querySelectorAll('[data-news-year]');
+  const emptyNews = document.querySelector('[data-news-empty]');
+  const currentYear = Number(new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Seoul' }).format(new Date()));
+  const options = newsFilter.querySelector('.year-option').parentElement;
+  for (let year = 2028; year <= currentYear; year++) {
+    if (options.querySelector(`input[value="${year}"]`)) continue;
+    const option = options.firstElementChild.cloneNode(true);
+    const input = option.querySelector('input');
+    input.defaultChecked = false;
+    input.checked = false;
+    input.value = String(year);
+    option.querySelector('span').textContent = String(year);
+    const next = [...options.children].find(label => {
+      const value = label.querySelector('input').value;
+      return value && Number(value) < year;
+    });
+    options.insertBefore(option, next || null);
+  }
+  function filterNews() {
+    const year = newsFilter.querySelector(':checked').value;
+    let count = 0;
+    for (const row of rows) {
+      row.hidden = Boolean(year && row.dataset.newsYear !== year);
+      if (!row.hidden) count++;
+    }
+    emptyNews.hidden = count > 0;
+    emptyNews.textContent = year ? `${year}년에 등록된 게시글이 없습니다.` : '등록된 게시글이 없습니다.';
+  }
+  newsFilter.hidden = false;
+  newsFilter.addEventListener('change', filterNews);
+  filterNews();
+}

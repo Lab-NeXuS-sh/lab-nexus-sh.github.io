@@ -1,3 +1,4 @@
+import { brandIcons } from './brand-icons.mjs';
 import { readFile, writeFile, mkdir, readdir, rm, stat } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
@@ -52,7 +53,7 @@ const sortedPosts = [...posts].reverse().sort(recent);
 const papers = [...publications].sort((a, b) => b.year - a.year || recent(a, b));
 const featured = papers.filter((paper) => paper.featured);
 const years = [...new Set(papers.map((paper) => paper.year))];
-const yearFilter = ['', ...years].map((year) =>
+const yearOptions = (years) => ['', ...years].map((year) =>
   `<label class="year-option"><input type="radio" name="year" value="${year}"${year === '' ? ' checked' : ''}><span>${year || 'All'}</span></label>`
 ).join('');
 const postPath = (post) => `/posts/${post.slug}/`;
@@ -82,22 +83,23 @@ for (const post of posts) {
   slugs.add(post.slug);
 }
 
-const brand = `<a class="brand" href="/" aria-label="${escape(site.university)} ${escape(site.name)} 홈">
-  <img src="${asset('mark.png')}" width="42" height="43" alt="">
+const logo = await brandIcons(root, asset(site.labLogo || "nexus-symbol.svg"));
+const brand = (src) => `<a class="brand" href="/" aria-label="${escape(site.university)} ${escape(site.name)} 홈">
+  <img src="${src}" width="42" height="42" alt="">
   <span class="brand-rule"></span>
-  <span>${site.labLogo ? photo(site.labLogo, site.name, 'lab-logo', true) : (site.name === 'NEXUS LAB.' ? '<strong>NE<b>X</b>US LAB.</strong>' : `<strong>${escape(site.name)}</strong>`)}<small>KONGJU NATIONAL UNIVERSITY</small></span>
+  <span>${site.name === 'NEXUS LAB.' ? '<strong>NE<b>X</b>US LAB.</strong>' : `<strong>${escape(site.name)}</strong>`}<small>KONGJU NATIONAL UNIVERSITY</small></span>
 </a>`;
 
 function header(active) {
   return `<a class="skip" href="#main">본문 바로가기</a>
-  <header class="site-header"><div class="container header-inner">${brand}
+  <header class="site-header"><div class="container header-inner">${brand(logo.source)}
     <button type="button" class="menu-toggle" aria-controls="navigation" aria-expanded="false" hidden>메뉴 <span aria-hidden="true">☰</span></button>
     <nav id="navigation" aria-label="주 메뉴">${menu.map((name) => `<a href="${path(name)}"${name === active ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav>
   </div></header>`;
 }
 
 const footer = `<footer class="site-footer"><div class="container footer-main">
-  <div>${brand}<p>${escape(site.fullName)}</p></div>
+  <div>${brand(logo.footer)}<p>${escape(site.fullName)}</p></div>
   <div><strong>국립공주대학교 천안캠퍼스</strong><p>${escape(site.contact.address)}</p>${link('/contact/', '연락처 및 오시는 길')}</div>
 </div><div class="container footer-bottom">© ${escape(site.name)} · Kongju National University</div></footer>`;
 
@@ -118,7 +120,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:description" content="${escape(desc)}">
 <meta property="og:url" content="${escape(canonical)}">
 <meta property="og:image" content="${escape(site.siteUrl + asset(image))}">
-<link rel="icon" href="/assets/images/mark.png" type="image/png">
+${logo.tags}
 <link rel="stylesheet" href="/assets/site.css">
 <script type="module" src="/assets/site.js"></script>
 </head>
@@ -132,7 +134,7 @@ ${footer}
 }
 
 const hero = (title, lead) => `<section class="page-hero"><div class="container">
-  <p class="eyebrow"><span class="accent-line" aria-hidden="true"></span>${escape(site.name)} <span>·</span> ${escape(site.university)}</p>
+  <p class="eyebrow"><span class="accent-line" aria-hidden="true"></span>${escape(site.name)}</p>
   <h1>${escape(title)}</h1><p class="page-lead">${escape(lead)}</p>
 </div></section>`;
 const heading = (title, href, label) => `<div class="section-head"><h2>${escape(title)}</h2>${href ? link(href, label) : ''}</div>`;
@@ -190,18 +192,30 @@ ${hasImage ? `<figure class="journal-figure">${paperImage(paper)}</figure>` : ''
   </article>`;
 }
 
-function postCard(post) {
-  return `<article class="post-card"><a href="${postPath(post)}">
-    ${photo(post.cover?.image, post.cover?.alt, 'post-image')}
-    <div class="post-copy"><p class="meta">${dateLabel(post.date)}</p>
-      <h3>${escape(post.title)}</h3><p>${escape(post.summary)}</p></div>
-  </a></article>`;
+function newsRow(post) {
+  const cover = post.cover?.image;
+  return `<article class="news-row" data-news-year="${escape(post.date?.slice(0, 4))}">
+    <a class="news-story${cover ? ' with-photo' : ''}" href="${postPath(post)}">
+      ${cover ? photo(cover, post.cover.alt, 'news-thumb') : ''}
+      <div><div class="news-date">${dateLabel(post.date)}</div><h3>${escape(post.title)}</h3>
+      ${post.summary ? `<p>${escape(post.summary)}</p>` : ''}
+      <span class="news-more">Read more <span aria-hidden="true">→</span></span></div>
+    </a></article>`;
 }
 
-function postList(category, limit = Infinity) {
-  const items = sortedPosts.filter((post) => post.category === category).slice(0, limit);
-  return items.length ? `<div class="post-grid">${items.map(postCard).join('')}</div>` :
-    empty(category === 'notice' ? '등록된 공지사항이 없습니다.' : '등록된 갤러리 게시글이 없습니다.');
+function latestUpdate(category) {
+  const post = sortedPosts.find((item) => item.category === category);
+  const title = board[category];
+  const arrow = '<span aria-hidden="true">→</span>';
+  const emptyLabel = category === 'notice' ? '등록된 공지사항이 없습니다.' : '등록된 갤러리 게시글이 없습니다.';
+  const body = post ? `<a class="update-story" href="${postPath(post)}">
+    ${post.cover?.image ? photo(post.cover.image, post.cover.alt, 'update-image') : ''}
+    <span class="update-date">${dateLabel(post.date)}</span>
+    <h4>${escape(post.title)}</h4>
+    ${post.summary ? `<p>${escape(post.summary)}</p>` : ''}
+    <span class="update-more">Read more ${arrow}</span></a>` :
+    `<p class="update-empty"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>${emptyLabel}</p>`;
+  return `<section><header><h3>${title}</h3><a href="/news/#${category}" aria-label="${title} 전체 보기">View all ${arrow}</a></header>${body}</section>`;
 }
 
 const lineBreaks = (value) => escape(value).replace(/\r?\n/g, '<br>');
@@ -300,10 +314,10 @@ const home = `${homeHero}
   ${heading('Featured Publications', '/publications/', '전체 논문')}
   ${featured.length ? featured.slice(0, 2).map((paper) => paperCard(paper, { showCaption: false })).join('') : empty('등록된 주요 논문이 없습니다.')}
 </div></section>
-<div class="container section home-updates">
-  <section>${heading('Notice & News', '/news/#notice', '공지사항')}${postList('notice', 1)}</section>
-  <section>${heading('Photo Gallery', '/news/#gallery', '갤러리')}${postList('gallery', 1)}</section>
-</div>`;
+<section class="container section latest-updates" aria-labelledby="updates-title">
+  <p class="eyebrow">INSIDE NEXUS LAB.</p><h2 id="updates-title">Latest Updates</h2>
+  <div class="home-updates">${latestUpdate('notice')}${latestUpdate('gallery')}</div>
+</section>`;
 
 const about = `${hero('About', '연구실 소개 및 연구 목표')}
 <div class="container section">
@@ -406,7 +420,7 @@ const membersPage = `${hero('Members', 'NEXUS LAB. 구성원')}
 const publicationsPage = `${hero('Publications', '연도별 학술 논문 및 DOI')}
 <section class="container section publication-section">${heading('Journal Articles')}
   <form class="filters" data-publication-filter hidden role="search" aria-label="논문 검색">
-    <fieldset class="year-filter"><legend class="sr-only">출판연도</legend><div>${yearFilter}</div></fieldset>
+    <fieldset class="year-filter"><legend class="sr-only">출판연도</legend><div>${yearOptions(years)}</div></fieldset>
     <div class="journal-query">
       <label><span class="sr-only">제목 및 저자 검색</span><input type="search" name="query" placeholder="논문 제목 또는 저자 이름"></label>
       <button type="reset" class="journal-reset">초기화</button>
@@ -425,11 +439,14 @@ const facilitiesPage = `${hero('Facilities', '연구 장비 및 실험 시설')}
   </article>`).join('')}</div>` : `${empty('공개된 장비 정보가 아직 없습니다.')}`}
 </section>`;
 
+const newsYears = [...new Set(["2027", ...sortedPosts.filter(post => post.date).map(post => post.date.slice(0, 4))])].sort().reverse();
 const newsPage = `${hero('News', '연구실 공지 및 활동 사진')}
-<div class="container section">
-  <nav class="jump-links" aria-label="게시판 분류">${Object.entries(board).map(([id, name]) => link(`#${id}`, name)).join('')}</nav>
-  <div class="news-sections">${Object.entries(board).map(([id, name]) => `<section class="subsection" id="${id}">${heading(name)}${postList(id)}</section>`).join('')}</div>
-</div>`;
+<section class="container section lab-news" id="notice" aria-labelledby="news-heading">
+  <header id="gallery"><h2 id="news-heading">Lab News &amp; Activities</h2>
+    <fieldset class="year-filter" data-news-filter hidden><legend class="sr-only">게시글 작성 연도</legend><div>${yearOptions(newsYears)}</div></fieldset></header>
+  ${sortedPosts.map(newsRow).join('')}
+  <p class="empty" data-news-empty role="status"${sortedPosts.length ? ' hidden' : ''}>등록된 게시글이 없습니다.</p>
+</section>`;
 
 const mapQuery = encodeURIComponent(site.contact.mapQuery);
 const contact = `${hero('Contact', '국립공주대학교 NEXUS LAB. 연락처 및 오시는 길')}

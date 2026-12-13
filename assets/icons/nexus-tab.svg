@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">NEXUS LAB.</title><style>@media (prefers-color-scheme: dark) { .symbol-ink { stroke: white; } }</style>
+  <path d="M23 23L233 233M233 23L23 233" fill="none" class="symbol-ink" stroke="#0C1627" stroke-width="7"/>
+  <path d="M96 96L160 160M160 96L96 160" fill="none" stroke="#20C9A0" stroke-width="19"/>
+  <g fill="none" class="symbol-ink" stroke="#0C1627" stroke-width="7" stroke-linejoin="round">
+    <path d="M114 66V30L142 66V30"/>
+    <path d="M32 110V133Q32 146 46 146T60 133V110"/>
+    <path d="M224 110H196V146H224M196 128H220"/>
+    <path d="M142 196C138 188 115 188 115 200C115 212 141 205 141 218C141 230 118 230 113 222"/>
+  </g>
+</svg>
