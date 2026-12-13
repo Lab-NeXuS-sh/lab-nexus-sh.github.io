@@ -3,7 +3,7 @@
   "fullName": "Next-generation Energy eXchange & Utilization Systems",
   "university": "국립공주대학교",
   "siteUrl": "https://lab-nexus-sh.github.io",
-  "labLogo": null,
+  "labLogo": "/assets/images/nexus-symbol.svg",
   "contact": {
     "name": "Sang-Hoon You",
     "room": "국립공주대학교 천안캠퍼스 4공 108호",
