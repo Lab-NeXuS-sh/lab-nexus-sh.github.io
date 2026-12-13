@@ -17,35 +17,49 @@
       "experience": [
         "POSTECH 신소재공학과 박사후연구원",
         "포항가속기연구소 8C Beamline 파견연구원"
-      ]
+      ],
+      "researchHighlights": []
     },
     {
       "category": "graduate",
       "name": "Yeon-Hee So",
       "affiliation": "Mechanical and Automotive Engineering, Kongju National University",
+      "email": "syeanee0817@naver.com",
       "image": "/assets/images/so.jpg",
-      "period": "2023.03 ~ 2027.02."
+      "period": "2023.03 ~ 2027.02.",
+      "education": [],
+      "experience": [],
+      "researchHighlights": []
     },
     {
       "category": "graduate",
       "name": "Yu-ri Kim",
-      "image": "/assets/images/kim.png",
       "affiliation": "Mechanical and Automotive Engineering, Kongju National University",
-      "period": "2023.03 ~ 2027.02."
+      "image": "/assets/images/kim.png",
+      "period": "2023.03 ~ 2027.02.",
+      "education": [],
+      "experience": [],
+      "researchHighlights": []
     },
     {
       "category": "undergraduate",
       "name": "Jae-Jeong Lee",
       "affiliation": "Mechanical and Automotive Engineering, Kongju National University",
       "image": "/assets/images/lee.png",
-      "period": "2022.03 ~"
+      "period": "2022.03 ~",
+      "education": [],
+      "experience": [],
+      "researchHighlights": []
     },
     {
       "category": "undergraduate",
       "name": "Yong-Hoon Noh",
       "affiliation": "Mechanical and Automotive Engineering, Kongju National University",
       "image": "/assets/images/noh.png",
-      "period": "2023.03 ~"
+      "period": "2023.03 ~",
+      "education": [],
+      "experience": [],
+      "researchHighlights": []
     }
   ]
 }
